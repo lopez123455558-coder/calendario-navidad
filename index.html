@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241137">
+<title>Un diciembre de amistad</title>
+<style>
+:root{
+  --deep:#21102f;--plum:#3b1b56;--purple:#68418a;--lilac:#d9c1ef;
+  --cream:#fff4df;--gold:#e8c77b;--ink:#38234b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+body{
+ color:var(--cream);
+ background:
+  radial-gradient(ellipse at 50% 12%,#855aa5 0%,transparent 42%),
+  linear-gradient(160deg,#1b0c2a,#43215e 55%,#21102f);
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"✦     ❄       ·       ✧       ❄       ✦";
+ position:fixed;top:13px;left:0;width:100%;text-align:center;
+ color:#f8eaff;opacity:.4;letter-spacing:8px;font-size:14px;pointer-events:none
+}
+.page{width:min(100%,560px);margin:auto;padding:28px 17px 40px;text-align:center}
+.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:3px;color:#f4d991;text-transform:uppercase;margin:12px 0}
+h1{font-size:clamp(30px,8vw,43px);line-height:1.08;margin:0;color:#fff4df;text-shadow:0 3px #3b1b56,0 0 18px #e4c7ff66}
+.intro{font-size:15px;line-height:1.55;color:#eadcf8;max-width:410px;margin:12px auto 22px}
+.scene{
+ position:relative;min-height:410px;padding:25px 10px 0;
+ border:1px solid #c49cdd;border-radius:20px;
+ background:linear-gradient(180deg,#6b4785 0%,#42235e 75%,#321747 100%);
+ box-shadow:inset 0 0 35px #180b2a88,0 15px 35px #10071c88;
+ overflow:hidden;
+}
+.scene:before{
+ content:"✧       ❄           ✦        ❄       ✧";
+ position:absolute;top:18px;left:0;width:100%;color:#f5e9ff;opacity:.55;letter-spacing:8px;font-size:13px
+}
+.shelf-label{font:700 10px Arial,sans-serif;letter-spacing:3px;color:#e9d5fa;margin:15px 0 20px}
+.book-wrap{height:280px;display:flex;align-items:center;justify-content:center;perspective:1000px;position:relative}
+.book{
+ width:min(72%,275px);height:255px;position:relative;cursor:pointer;
+ transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1);
+ filter:drop-shadow(0 15px 12px #16092099);-webkit-tap-highlight-color:transparent
+}
+.book:hover{transform:translateY(-5px) rotateY(-4deg)}
+.book:before{
+ content:"";position:absolute;left:-12px;top:5px;width:22px;height:245px;
+ background:linear-gradient(90deg,#281139,#a77bc1 35%,#4c2867 75%,#251032);
+ border:1px solid #d9b66e;border-right:0;border-radius:9px 0 0 9px;
+ transform:skewY(-1deg)
+}
+.cover{
+ position:absolute;inset:0;border:2px solid var(--gold);border-radius:5px 13px 13px 5px;
+ background:
+  radial-gradient(circle at 50% 30%,#8b64a5 0%,transparent 44%),
+  linear-gradient(135deg,#744d91,#43205f 60%,#2c123f);
+ box-shadow:inset 7px 0 10px #1b0b2a88,inset 0 0 0 5px #ffffff0b;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:17px 15px 15px 24px;
+ transform-origin:left center;transition:transform .85s cubic-bezier(.2,.75,.2,1);
+ backface-visibility:hidden;z-index:3
+}
+.cover:after{content:"";position:absolute;inset:9px;border:1px solid #e8c77b99;border-radius:3px 9px 9px 3px;pointer-events:none}
+.cover-top{font-size:22px;color:var(--gold);margin-bottom:9px}
+.cover-title{font-size:clamp(22px,6vw,28px);line-height:1.12;color:#fff1d2;text-shadow:0 2px #321544}
+.cover-sub{font:10px Arial,sans-serif;letter-spacing:2px;color:#ead5ff;margin-top:12px}
+.cover-bottom{font-size:20px;color:var(--gold);margin-top:17px}
+.pages{
+ position:absolute;inset:4px -8px 3px 9px;border-radius:2px 10px 10px 2px;
+ background:repeating-linear-gradient(0deg,#fff4df 0 4px,#e8d7c0 5px 6px);
+ border:1px solid #d7bd8e;z-index:1
+}
+.book.open{transform:translateX(7px)}
+.book.open .cover{transform:rotateY(-155deg)}
+.book.open .pages{box-shadow:12px 8px 18px #170b2588}
+.shelf{
+ position:absolute;bottom:54px;left:0;width:100%;height:19px;
+ background:linear-gradient(#c99a62,#754626 48%,#3b1e32);
+ border-top:2px solid #e3bd83;border-bottom:3px solid #25102f;
+ box-shadow:0 10px 14px #180a25aa
+}
+.shelf:before,.shelf:after{content:"";position:absolute;top:17px;width:14px;height:22px;background:#4b2858}
+.shelf:before{left:12%}.shelf:after{right:12%}
+.book-hint{font:12px Arial,sans-serif;color:#f0e2fa;margin:12px 0 23px}
+.open-area{display:none;margin:23px auto 0;animation:fade .45s ease both}
+.open-area.visible{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.inside-heading{font-size:23px;color:#fff0d1;margin:0 0 7px}
+.inside-copy{font:12px/1.5 Arial,sans-serif;color:#e8d7f5;margin:0 auto 15px;max-width:360px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.note{
+ aspect-ratio:.78;border:1px solid #e8c77b;border-radius:7px;
+ background:linear-gradient(145deg,#fff7e9,#d9c0ef);color:#4b2c62;
+ box-shadow:0 3px 0 #a985bd,0 5px 8px #160a25a8;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ padding:3px;cursor:pointer;position:relative;min-width:0;
+ transition:transform .15s ease;-webkit-tap-highlight-color:transparent
+}
+.note:active{transform:scale(.95)}
+.note .num{font:700 clamp(14px,4vw,19px) Arial,sans-serif}
+.note .icon{font-size:12px}
+.note.locked{background:linear-gradient(145deg,#b8a4c6,#89719f);color:#eee3f6;cursor:not-allowed;filter:saturate(.55)}
+.note.locked:after{content:"🔒";font-size:10px;position:absolute;right:3px;top:3px}
+.note.past{background:linear-gradient(145deg,#f4e7ce,#d4b6e5)}
+.note.today{outline:2px solid #fff0bd;outline-offset:2px}
+.back{border:1px solid #e8c77b;border-radius:20px;background:#51306c;color:#fff4df;padding:10px 19px;font:700 12px Arial,sans-serif;margin:18px 0 5px;cursor:pointer}
+.footer{font:11px Arial,sans-serif;color:#d8c1ec;margin-top:19px}
+.modal{display:none;position:fixed;inset:0;z-index:10;padding:18px;background:#10081bdc;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.letter{
+ width:min(100%,390px);padding:27px 23px 22px;border:2px solid var(--gold);border-radius:15px;
+ color:var(--ink);text-align:center;background:linear-gradient(145deg,#fff8e9,#e8d7f3);
+ box-shadow:0 18px 55px #0009;animation:openLetter .35s ease both
+}
+@keyframes openLetter{from{opacity:0;transform:perspective(700px) rotateY(-16deg) scale(.9)}to{opacity:1;transform:none}}
+.day{color:#80529a;font:700 11px Arial,sans-serif;letter-spacing:2px}
+.letter h2{margin:12px 0;color:#512c70;font-size:27px}
+.message{font-size:18px;line-height:1.55}
+.sparkle{margin:18px 0 12px;color:#a77b36;font-size:22px}
+.close{border:0;border-radius:20px;padding:11px 22px;color:white;background:#60377d;font:700 13px Arial,sans-serif;cursor:pointer}
+.small-note{font:11px/1.5 Arial,sans-serif;color:#745c83;margin-top:12px}
+@media(max-width:370px){.scene{padding-left:8px;padding-right:8px}.grid{gap:6px}.book{height:235px}.book-wrap{height:260px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+ <div class="eyebrow">25 días · 25 pequeñas sorpresas</div>
+ <h1>Un diciembre de amistad</h1>
+ <p class="intro">Una pequeña biblioteca navideña hecha para ti. Cada día tiene una página con palabras bonitas para acompañarte. 💜</p>
+
+ <section class="scene" aria-label="Libro navideño en un estante">
+  <div class="shelf-label">✦ UNA HISTORIA PARA CADA DÍA ✦</div>
+  <div class="book-wrap">
+   <div class="book" id="book" role="button" tabindex="0" aria-label="Abrir el libro navideño">
+    <div class="pages"></div>
+    <div class="cover">
+     <div class="cover-top">❄ ✦ ❄</div>
+     <div class="cover-title">Nuestro<br>libro de<br>Navidad</div>
+     <div class="cover-sub">25 PÁGINAS DE AMISTAD</div>
+     <div class="cover-bottom">✧ ❄ ✧</div>
+    </div>
+   </div>
+  </div>
+  <div class="shelf"></div>
+  <div class="book-hint" id="bookHint">Toca el libro para abrirlo ✨</div>
+ </section>
+
+ <section class="open-area" id="openArea">
+  <h2 class="inside-heading">Las páginas de diciembre</h2>
+  <p class="inside-copy" id="insideCopy">Puedes abrir la página de hoy. Las páginas de los próximos días todavía están cerradas. 💜</p>
+  <div class="grid" id="calendar"></div>
+  <button class="back" id="backBtn" type="button">Cerrar el libro</button>
+ </section>
+ <div class="footer">Una página a la vez. Con cariño, para una gran amiga. ✨</div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <article class="letter">
+  <div class="day" id="dayLabel">DÍA 01 · DICIEMBRE</div>
+  <h2 id="modalTitle">Una nota para ti</h2>
+  <p class="message" id="message"></p>
+  <div class="sparkle">✦ ❄ ✦</div>
+  <button class="close" id="closeBtn" type="button">Cerrar página</button>
+  <div class="small-note">Puedes volver a leer esta página cuando quieras. 💜</div>
+ </article>
+</div>
+
+<script>
+const messages = [
+ "Empieza diciembre recordando algo muy bonito: tu presencia hace más especial el mundo de las personas que te quieren. Espero que este mes esté lleno de momentos que te hagan sonreír, nuevas ilusiones y recuerdos que guardes con cariño. ¡Feliz día 1!",
+ "No tienes que resolverlo todo hoy ni tener todas las respuestas de una vez. Ve paso a paso, a tu propio ritmo, porque incluso los avances pequeños cuentan. Confía en que cada esfuerzo que haces te acerca un poquito más a lo que deseas.",
+ "Si hoy las cosas se sienten difíciles, date un respiro y no seas tan dura contigo misma. Hay días para avanzar y otros para descansar; ambos son parte del camino. Mereces paciencia, comprensión y la oportunidad de volver a intentarlo cuando te sientas lista.",
+ "Nunca olvides que eres capaz de aprender, mejorar y volver a intentarlo, incluso cuando algo no salga como esperabas. No necesitas hacerlo todo perfecto para sentirte orgullosa de ti. Confía en tu proceso y reconoce cada paso que vas dando.",
+ "Que hoy encuentres un motivo sencillo para sonreír: una canción que te guste, una conversación bonita o un momento tranquilo. A veces las cosas más pequeñas terminan haciendo que el día sea mucho mejor. Ojalá hoy tengas muchos de esos momentos.",
+ "No estás obligada a tener siempre un buen día ni a estar feliz todo el tiempo. También está bien sentirte cansada, hacer una pausa y dejar algunas cosas para mañana. Recuerda que descansar no significa rendirse; a veces es justo lo que necesitas para comenzar de nuevo.",
+ "Tu esfuerzo vale, incluso cuando nadie más ve todo lo que haces para seguir adelante. Cada intento, cada aprendizaje y cada pequeño logro tienen importancia. Sigue creyendo en ti, porque muchas veces avanzas más de lo que alcanzas a darte cuenta.",
+ "Recuerda que pedir apoyo no te hace menos fuerte. No tienes que resolver cada situación por tu cuenta, y está bien apoyarte en las personas que te quieren. Las amistades también están para escucharse, acompañarse y recordarse que no estamos solos.",
+ "No te compares con el camino de otras personas, porque cada quien vive sus propios tiempos y experiencias. El tuyo tiene su propio ritmo y también es valioso. Concéntrate en lo que quieres construir y date crédito por todo lo que has avanzado.",
+ "Hoy quiero recordarte que mereces respeto, tranquilidad y personas que celebren tus logros de corazón. Rodéate de quienes te permitan ser tú misma y te animen a crecer. Nunca pienses que pedir un trato bonito es pedir demasiado.",
+ "Un error no borra todo lo bueno que has hecho ni define quién eres. Todos estamos aprendiendo y a veces equivocarse es parte de descubrir cómo hacerlo mejor. Aprende de lo ocurrido, sigue adelante y no olvides reconocer tus capacidades.",
+ "Ojalá hoy seas tan amable contigo como lo eres con las personas que aprecias. Háblate con paciencia, reconoce tus esfuerzos y no te exijas tener todo resuelto. Tú también mereces recibir esa comprensión y ese cariño que tantas veces das a los demás.",
+ "Si tienes muchas cosas en la cabeza, elige una pequeña y empieza por ahí. No necesitas solucionar todo de una sola vez; un paso es suficiente para comenzar. Poco a poco podrás ordenar tus ideas y avanzar sin olvidar que también mereces descansar.",
+ "Gracias por ser una amiga con quien compartir risas, conversaciones y momentos que poco a poco se convierten en recuerdos especiales. Aprecio mucho poder contar con tu amistad y espero que sigamos creando muchos momentos bonitos. Tu compañía es algo que valoro de verdad.",
+ "No minimices tus logros, por pequeños que parezcan. Has aprendido, has seguido adelante y has superado días complicados, y todo eso merece reconocimiento. Date un momento para mirar cuánto has conseguido y sentirte orgullosa de tu propio esfuerzo.",
+ "Que nunca te falten motivos para ilusionarte, metas que te emocionen y personas que te apoyen mientras las persigues. Deseo que encuentres oportunidades para descubrir cosas nuevas y disfrutar cada etapa. Siempre habrá algo bonito que puedas construir poco a poco.",
+ "Está bien cambiar de opinión, tomar otro camino y descubrir nuevas versiones de ti misma. No tienes que quedarte siendo la misma de siempre para complacer a los demás. Crecer también significa conocerte mejor y elegir lo que te hace bien.",
+ "Cuando dudes de ti, recuerda todas las veces que pensaste que algo sería difícil y aun así encontraste la manera de seguir. Tal vez no siempre fue fácil, pero has aprendido mucho en el camino. Confía en todo lo que eres capaz de descubrir y lograr.",
+ "Tu valor no depende de la opinión de los demás ni de que todo te salga perfecto. Eres importante también en los días en que dudas, te equivocas o necesitas empezar otra vez. No olvides tratarte con respeto y reconocer lo mucho que vales.",
+ "Hoy te deseo calma para aquello que no puedes controlar y fuerza para ocuparte de lo que sí está en tus manos. Ojalá puedas soltar un poquito las preocupaciones y concentrarte en lo que te hace bien. Mereces tranquilidad y días llenos de esperanza.",
+ "La amistad también está en los detalles pequeños: escuchar, comprender, compartir una risa y estar presente cuando hace falta. Gracias por cada conversación y por los momentos que hemos compartido. Espero que nuestra amistad siga llenándose de recuerdos bonitos y sinceros.",
+ "Date permiso de disfrutar las cosas bonitas sin sentir que tienes que ganártelas primero. También mereces descansar, reír, emocionarte y vivir momentos felices simplemente porque sí. Ojalá hoy encuentres algo que te recuerde que la vida también tiene detalles maravillosos.",
+ "No tienes que fingir que todo está bien ni esconder lo que sientes para agradar a los demás. Con las personas correctas puedes ser tú misma, hablar con confianza y tener días buenos o difíciles. Espero que siempre encuentres apoyo y comprensión en quienes te aprecian.",
+ "Mira cuánto has avanzado este año. Tal vez no todo salió como esperabas y hubo momentos que te enseñaron más de lo que imaginabas, pero aquí sigues, aprendiendo y creciendo. Reconoce tu esfuerzo y recibe con ilusión todo lo bueno que todavía puede llegar.",
+ "¡Llegaste al día 25! Espero que esta Navidad esté llena de paz, cariño, momentos especiales y nuevas razones para sonreír. Gracias por tu amistad, por las risas y por todos esos pequeños momentos que hacen más bonito el camino. Te deseo cosas muy lindas hoy y siempre. ¡Feliz Navidad!"
+];
+
+const now = new Date();
+const today = now.getDate();
+const isDecember = now.getMonth() === 11;
+const unlockedThrough = isDecember ? Math.min(today, 25) : 0;
+const calendar = document.getElementById("calendar");
+const modal = document.getElementById("modal");
+const book = document.getElementById("book");
+const openArea = document.getElementById("openArea");
+const bookHint = document.getElementById("bookHint");
+
+function openBook(){
+ book.classList.add("open");
+ openArea.classList.add("visible");
+ bookHint.textContent = "Elige la página que corresponde al día de hoy. ✨";
+ setTimeout(()=>openArea.scrollIntoView({behavior:"smooth",block:"nearest"}),250);
+}
+book.addEventListener("click",openBook);
+book.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openBook();}});
+document.getElementById("backBtn").addEventListener("click",()=>{
+ openArea.classList.remove("visible");
+ book.classList.remove("open");
+ bookHint.textContent="Toca el libro para abrirlo ✨";
+ document.querySelector(".scene").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+for(let day=1;day<=25;day++){
+ const button=document.createElement("button");
+ button.type="button";
+ button.className="note";
+ button.innerHTML=`<span class="icon">✧</span><span class="num">${String(day).padStart(2,"0")}</span><span class="icon">❄</span>`;
+ button.setAttribute("aria-label",`Página ${day}`);
+ if(day>unlockedThrough){
+  button.classList.add("locked");
+  button.disabled=true;
+  button.setAttribute("aria-label",`Página ${day}, todavía cerrada`);
+ }else{
+  if(day===today && isDecember)button.classList.add("today");
+  else button.classList.add("past");
+  button.addEventListener("click",()=>openDay(day));
+ }
+ calendar.appendChild(button);
+}
+
+function openDay(day){
+ if(day>unlockedThrough)return;
+ document.getElementById("dayLabel").textContent=`DÍA ${String(day).padStart(2,"0")} · DICIEMBRE`;
+ document.getElementById("message").textContent=messages[day-1];
+ modal.classList.add("show");
+ document.getElementById("closeBtn").focus();
+}
+function closeDay(){modal.classList.remove("show")}
+document.getElementById("closeBtn").addEventListener("click",closeDay);
+modal.addEventListener("click",e=>{if(e.target===modal)closeDay()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDay()});
+
+const insideCopy=document.getElementById("insideCopy");
+if(!isDecember){
+ insideCopy.textContent="Este calendario está preparado para diciembre. Cuando llegue el 1, se abrirá la primera página.";
+}else if(today>25){
+ insideCopy.textContent="¡Ya se han abierto las 25 páginas! Puedes volver a leer los mensajes de este diciembre.";
+}else{
+ insideCopy.textContent=`Hoy puedes abrir hasta el día ${today}. Las páginas posteriores están cerradas y se abrirán cuando llegue su fecha.`;
+}
+</script>
+</body>
+</html>
